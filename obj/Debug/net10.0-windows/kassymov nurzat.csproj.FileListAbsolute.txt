@@ -1,0 +1,16 @@
+C:\Users\Нурзат\source\repos\kassymov nurzat\obj\Debug\net10.0-windows\kassymov_nurzat.Form1.resources
+C:\Users\Нурзат\source\repos\kassymov nurzat\obj\Debug\net10.0-windows\kassymov nurzat.csproj.GenerateResource.cache
+C:\Users\Нурзат\source\repos\kassymov nurzat\obj\Debug\net10.0-windows\kassymov nurzat.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\Нурзат\source\repos\kassymov nurzat\obj\Debug\net10.0-windows\kassymov nurzat.AssemblyInfoInputs.cache
+C:\Users\Нурзат\source\repos\kassymov nurzat\obj\Debug\net10.0-windows\kassymov nurzat.AssemblyInfo.cs
+C:\Users\Нурзат\source\repos\kassymov nurzat\obj\Debug\net10.0-windows\kassymov nurzat.csproj.CoreCompileInputs.cache
+C:\Users\Нурзат\source\repos\kassymov nurzat\bin\Debug\net10.0-windows\kassymov nurzat.exe
+C:\Users\Нурзат\source\repos\kassymov nurzat\bin\Debug\net10.0-windows\kassymov nurzat.deps.json
+C:\Users\Нурзат\source\repos\kassymov nurzat\bin\Debug\net10.0-windows\kassymov nurzat.runtimeconfig.json
+C:\Users\Нурзат\source\repos\kassymov nurzat\bin\Debug\net10.0-windows\kassymov nurzat.dll
+C:\Users\Нурзат\source\repos\kassymov nurzat\bin\Debug\net10.0-windows\kassymov nurzat.pdb
+C:\Users\Нурзат\source\repos\kassymov nurzat\obj\Debug\net10.0-windows\kassymov nurzat.dll
+C:\Users\Нурзат\source\repos\kassymov nurzat\obj\Debug\net10.0-windows\refint\kassymov nurzat.dll
+C:\Users\Нурзат\source\repos\kassymov nurzat\obj\Debug\net10.0-windows\kassymov nurzat.pdb
+C:\Users\Нурзат\source\repos\kassymov nurzat\obj\Debug\net10.0-windows\kassymov nurzat.genruntimeconfig.cache
+C:\Users\Нурзат\source\repos\kassymov nurzat\obj\Debug\net10.0-windows\ref\kassymov nurzat.dll

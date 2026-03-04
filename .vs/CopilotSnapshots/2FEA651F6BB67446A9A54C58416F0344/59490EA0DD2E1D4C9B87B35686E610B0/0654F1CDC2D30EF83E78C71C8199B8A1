@@ -1,0 +1,159 @@
+﻿using System.Media;
+using System.Drawing;
+using System.Drawing.Drawing2D;
+
+namespace kassymov_nurzat
+{
+    public partial class GameForm : Form
+    {
+        private int dinoY = 0;
+        private int velocity = 0;
+        private int gravity = 1;
+        private int score = 0;
+        private System.Windows.Forms.Timer gameTimer = new System.Windows.Forms.Timer();
+        private Random rnd = new();
+        private int groundY = 300;
+
+        public GameForm()
+        {
+            InitializeComponent();
+
+            // For loop to populate difficulty combo
+            for (int i = 1; i <= 5; i++)
+            {
+                comboDifficulty.Items.Add($"Level {i}");
+            }
+            comboDifficulty.SelectedIndex = 1;
+
+            // place dinosaur and obstacle on the same ground level
+            dinoY = groundY - picDino.Height;
+            picDino.Top = dinoY;
+            picObstacle.Top = groundY - picObstacle.Height;
+
+            // generate simple images for the dinosaur and spikes
+            picDino.Image = CreateDinoBitmap(picDino.Width, picDino.Height);
+            picObstacle.Image = CreateSpikesBitmap(picObstacle.Width, picObstacle.Height);
+
+            gameTimer.Interval = 30;
+            gameTimer.Tick += GameTimer_Tick;
+        }
+
+        private void GameTimer_Tick(object? sender, EventArgs e)
+        {
+            // simple physics
+            velocity += gravity;
+            dinoY += velocity;
+            if (dinoY > 300)
+            {
+                dinoY = 300;
+                velocity = 0;
+            }
+
+            // move obstacle
+            picObstacle.Left -= AppState.Speed;
+            if (picObstacle.Right < 0)
+            {
+                picObstacle.Left = Width + rnd.Next(50, 300);
+                // ensure spikes remain on the ground
+                picObstacle.Top = groundY - picObstacle.Height;
+                score += 10;
+            }
+
+            // collision
+            if (picDino.Bounds.IntersectsWith(picObstacle.Bounds))
+            {
+                gameTimer.Stop();
+                SystemSounds.Exclamation.Play();
+                MessageBox.Show($"Game over! Score: {score}", "Game");
+                AppState.Scores.Add(score);
+            }
+
+            // repaint positions
+            picDino.Top = dinoY;
+            lblScore.Text = "Score: " + score;
+        }
+
+        private void btnJump_Click(object? sender, EventArgs e)
+        {
+            // if/else example
+            if (dinoY >= 290)
+            {
+                velocity = -12 - comboDifficulty.SelectedIndex; // higher level -> higher jump
+                if (AppState.SoundEnabled)
+                {
+                    SystemSounds.Beep.Play();
+                }
+            }
+        }
+
+        private void btnStart_Click(object? sender, EventArgs e)
+        {
+            // reset
+            dinoY = groundY - picDino.Height;
+            velocity = 0;
+            score = 0;
+            picObstacle.Left = Width - 50;
+            picObstacle.Top = groundY - picObstacle.Height;
+            gameTimer.Start();
+        }
+
+        private void btnStop_Click(object? sender, EventArgs e)
+        {
+            gameTimer.Stop();
+        }
+
+        private Bitmap CreateDinoBitmap(int width, int height)
+        {
+            var bmp = new Bitmap(width, height, System.Drawing.Imaging.PixelFormat.Format32bppArgb);
+            using var g = Graphics.FromImage(bmp);
+            g.SmoothingMode = SmoothingMode.AntiAlias;
+            g.Clear(Color.Transparent);
+
+            // body
+            var bodyRect = new Rectangle(width/8, height/4, width*6/8, height*3/8);
+            using var bodyBrush = new SolidBrush(Color.FromArgb(34, 139, 34));
+            g.FillEllipse(bodyBrush, bodyRect);
+
+            // head
+            var headRect = new Rectangle(width*5/8, height/8, width*3/8, height*3/8);
+            g.FillEllipse(bodyBrush, headRect);
+
+            // leg
+            var legRect = new Rectangle(width/4, height*5/8, width/5, height/4);
+            g.FillRectangle(bodyBrush, legRect);
+
+            // eye
+            g.FillEllipse(Brushes.White, width*6/8, height/6, width/12, height/12);
+            g.FillEllipse(Brushes.Black, width*6/8 + 3, height/6 + 2, width/24, height/24);
+
+            return bmp;
+        }
+
+        private Bitmap CreateSpikesBitmap(int width, int height)
+        {
+            var bmp = new Bitmap(width, height, System.Drawing.Imaging.PixelFormat.Format32bppArgb);
+            using var g = Graphics.FromImage(bmp);
+            g.SmoothingMode = SmoothingMode.HighQuality;
+            g.Clear(Color.Transparent);
+
+            using var spikeBrush = new SolidBrush(Color.FromArgb(128, 128, 128));
+
+            // draw triangular spikes along the bottom
+            int spikeCount = Math.Max(3, width / 10);
+            for (int i = 0; i < spikeCount; i++)
+            {
+                int x1 = i * width / spikeCount;
+                int x2 = (i + 1) * width / spikeCount;
+                var points = new Point[] {
+                    new Point(x1, height),
+                    new Point((x1 + x2)/2, height - (height*3/4)),
+                    new Point(x2, height)
+                };
+                g.FillPolygon(spikeBrush, points);
+                g.DrawPolygon(Pens.Black, points);
+            }
+
+            return bmp;
+        }
+    }
+}
